@@ -114,7 +114,10 @@ AI Infra 的核心调试顺序是：**先保证正确，再看时间线，最后
 | [Triton 文档](https://triton-lang.org/main/index.html) | 官方文档 | 用 Python DSL 编写 GPU kernel |
 | [PyTorch Custom Ops](https://pytorch.org/tutorials/advanced/cpp_extension.html) | 官方教程 | 把自定义算子接入框架 |
 | [ONNX Runtime 文档](https://onnxruntime.ai/docs/) | 官方文档 | 推理引擎与图优化 |
+| [TensorRT 文档](https://docs.nvidia.com/deeplearning/tensorrt/) | 官方文档 | GPU 推理引擎、融合与低精度优化 |
 | [vLLM 文档](https://docs.vllm.ai/) | 官方文档 | 大模型推理、KV Cache 与 continuous batching |
+| [NCCL 文档](https://docs.nvidia.com/deeplearning/nccl/) | 官方文档 | 多 GPU 集合通信、拓扑与调试 |
+| [CUTLASS](https://github.com/NVIDIA/cutlass) | 开源实现 | GEMM、卷积与 Tensor Core 参考 |
 
 ## 与其他章节的关系
 
