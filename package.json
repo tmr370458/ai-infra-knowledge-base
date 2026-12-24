@@ -1,0 +1,28 @@
+{
+  "name": "ai-infra-knowledge-base",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.29.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "check:links": "node tools/check_links.mjs",
+    "lint:punct": "python tools/lint_punct.py",
+    "check:docs": "python tools/check_docs.py",
+    "check": "python tools/lint_punct.py && python tools/check_docs.py"
+  },
+  "devDependencies": {
+    "@braintree/sanitize-url": "^7.1.2",
+    "cytoscape": "^3.35.0",
+    "cytoscape-cose-bilkent": "^4.1.0",
+    "dayjs": "^1.11.23",
+    "debug": "^4.4.3",
+    "fastdom": "^1.0.12",
+    "markdown-it-mathjax3": "^4.3.2",
+    "mermaid": "^11.4.1",
+    "vitepress": "^1.6.3",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}
