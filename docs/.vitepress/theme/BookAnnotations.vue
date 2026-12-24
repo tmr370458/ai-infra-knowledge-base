@@ -44,18 +44,13 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useData, useRoute } from 'vitepress'
 import { aiInfraAnnotations } from '../data/ai-infra-annotations.mts'
+import { useBookPageKey } from './bookPageKey'
 
-const route = useRoute()
-const { site: siteData } = useData()
+const pageKey = useBookPageKey()
 
 const note = computed(() => {
-  const base = (siteData.value.base || '/').replace(/\/+$/, '')
-  let path = route.path
-  if (base && path.startsWith(base)) path = path.slice(base.length)
-  path = path.replace(/\.html$/, '').replace(/\/+$/, '')
-  const match = path.match(/^\/?ai-infra\/book\/(.+)$/)
-  return match ? aiInfraAnnotations[match[1]] || null : null
+  const key = pageKey.value
+  return key ? aiInfraAnnotations[key] || null : null
 })
 </script>

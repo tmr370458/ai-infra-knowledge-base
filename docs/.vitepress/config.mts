@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import fs from 'node:fs'
 import path from 'node:path'
 import { aiInfraBook, aiInfraBookSidebar } from './data/ai-infra-book.mts'
+import { bookAugment } from './plugins/book-augment.mts'
 
 const rawBase = process.env.DOCS_BASE || '/'
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`
@@ -82,22 +83,6 @@ const mermaidFence = (md) => {
   }
 }
 
-const bookAnnotations = (md) => {
-  md.core.ruler.after('inline', 'book-annotations', (state) => {
-    const env = state.env || {}
-    const relativePath = (env.relativePath || '').replace(/\\/g, '/')
-    if (!relativePath.startsWith('ai-infra/book/')) return
-    const tokens = state.tokens
-    const headingIndex = tokens.findIndex(
-      (token) => token.type === 'heading_open' && token.tag === 'h1'
-    )
-    if (headingIndex === -1) return
-    const annotation = new state.Token('html_block', '', 0)
-    annotation.content = '<BookAnnotations />\n'
-    tokens.splice(headingIndex + 3, 0, annotation)
-  })
-}
-
 export default defineConfig({
   lang: 'zh-CN',
   title: SITE_NAME,
@@ -136,7 +121,7 @@ export default defineConfig({
     languages: ['c', 'cpp', 'asm', 'bash', 'cmake', 'yaml', 'mermaid', 'ini', 'python'],
     config: (md) => {
       mermaidFence(md)
-      bookAnnotations(md)
+      bookAugment(md)
     },
   },
   vite: {
